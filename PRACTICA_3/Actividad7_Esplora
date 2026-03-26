@@ -1,0 +1,90 @@
+#include <Esplora.h>
+#include <SoftwareSerial.h>
+
+SoftwareSerial mySerial(2, 11);
+
+void setup() {
+  Serial.begin(9600);
+  mySerial.begin(9600);
+}
+
+void loop() {
+
+  int x = Esplora.readJoystickX();
+  int y = Esplora.readJoystickY();
+
+  // Movimiento joystick
+  if    (y < -50)  mySerial.print('F');
+  else if (y > 50) mySerial.print('B');
+  else if (x > 50) mySerial.print('R');
+  else if (x < -50) mySerial.print('L');
+
+
+  // -------- SWITCH 1 --------
+  if (Esplora.readButton(SWITCH_1) == LOW) {
+    mySerial.print('1');
+
+    Esplora.writeRed(255);   // prender LED
+
+    // sonido disparo
+    Esplora.tone(1000, 80);
+    delay(80);
+    Esplora.tone(600, 80);
+    delay(80);
+    Esplora.tone(300, 120);
+
+    delay(200);
+    Esplora.writeRed(0);
+  }
+
+
+  // -------- SWITCH 2 --------
+  if (Esplora.readButton(SWITCH_2) == LOW) {
+    mySerial.print('2');
+
+    Esplora.writeRed(255);
+
+    // salto mario
+    Esplora.tone(800, 100);
+    delay(120);
+    Esplora.tone(1200, 150);
+
+    delay(200);
+    Esplora.writeRed(0);
+  }
+
+
+  // -------- SWITCH 3 --------
+  if (Esplora.readButton(SWITCH_3) == LOW) {
+    mySerial.print('3');
+
+    Esplora.writeRed(255);
+
+    // grito furia
+    Esplora.tone(200, 150);
+    delay(150);
+    Esplora.tone(400, 150);
+    delay(150);
+    Esplora.tone(700, 200);
+
+    delay(200);
+    Esplora.writeRed(0);
+  }
+
+
+  // -------- SWITCH 4 --------
+  if (Esplora.readButton(SWITCH_4) == LOW) {
+    mySerial.print('4');
+
+    Esplora.writeRed(255);
+
+    // sonido censura
+    Esplora.tone(1000, 500);
+
+    delay(500);
+    Esplora.writeRed(0);
+  }
+
+
+  delay(40);
+}
