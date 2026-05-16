@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tamagotchi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="tama-shell">
+    <div class="screen-zone">
+      <div class="screen-header">
+        <span>TAMAGOTCHI</span>
+        <span style="font-size:13px; font-weight:400;">⭐ LVL <span id="lvl">5</span></span>
+      </div>
+      <div class="screen-subline"></div>
+      <div class="tama-face-wrap">
+        <div class="bubble" id="bubble-msg">¡Cuídame!<br>✧</div>
+        <div class="face-lcd" style="background:#e8ffe9;">
+          <div id="caraLCD" class="tama-face">
+          </div>
+          <div class="pet-title">TORTA DE HUEVO JR</div>
+        </div>
+      </div>
+      <div class="fakepad">
+        <div class="circle"></div>
+        <div class="button c1"></div>
+        <div class="button c2"></div>
+        <div class="button c3"></div>
+      </div>
+    </div>
+    <div class="status-zone">
+      <span class="pet-pocket">PROYECTO SISTEMAS EMPOTRADOS</span>
+      <div class="status-header">STATUS</div>
+      <div class="status-subline"></div>
+      <div class="status-list-outer">
+        <ul class="status-list">
+          <li><span class="stat-icon">𓌉◯𓇋</span>HAMBRE       <span id="hunger-val">-/-</span></li>
+          <li><span class="stat-icon">⚡︎˖ </span>ENERGÍA      <span id="energy-val">-/-</span></li>
+          <li><span class="stat-icon">⋆˙⟡</span>FELICIDAD    <span id="happy-val">-/-</span></li>
+        </ul>
+      </div>
+      <div class="actions-zone">
+        <button class="tama-btn" onclick="ws.send('feed')">COMER</button>
+        <button class="tama-btn" onclick="ws.send('play')">JUGAR</button>
+        <button id="sleepBtn" class="tama-btn" onclick="toggleSleep()">DORMIR</button>
+      </div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
